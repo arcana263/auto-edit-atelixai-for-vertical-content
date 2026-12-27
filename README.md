@@ -89,6 +89,4 @@ In Claude chat, keep the returned profile in the relevant Claude project or atta
 
 Open [the offline guide](guide/index.html) from the cloned folder or browse [the Markdown style reference](styles.md) on GitHub.
 
-## Rights and notices
-
-AtelixAI maintains this edition. See [Third-party notices](THIRD_PARTY_NOTICES.md) for bundled material.
+AtelixAI maintains this edition.
