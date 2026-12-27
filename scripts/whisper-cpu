@@ -1,0 +1,3 @@
+#!/bin/bash
+# Metal allocation can fail when whisper-cli is launched by the Desktop sandbox.
+exec whisper-cli --no-gpu "$@"

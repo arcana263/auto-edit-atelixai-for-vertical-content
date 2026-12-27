@@ -1,0 +1,64 @@
+#!/bin/bash
+set -euo pipefail
+
+codex_root="${CODEX_HOME:-$HOME/.codex}"
+skill_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+export AUTO_EDIT_HYPERFRAMES_PREFIX="${AUTO_EDIT_HYPERFRAMES_PREFIX:-$codex_root/tools/auto-edit-hyperframes}"
+export PATH="$AUTO_EDIT_HYPERFRAMES_PREFIX/node_modules/.bin:/opt/homebrew/bin:/usr/local/bin:${PATH:-/usr/bin:/bin}"
+hyperframes="$AUTO_EDIT_HYPERFRAMES_PREFIX/node_modules/.bin/hyperframes"
+runtime="${TMPDIR:-/tmp}/auto-edit-hyperframes-$(id -u)"
+export HYPERFRAMES_RENDER_LOCK_DIR="${HYPERFRAMES_RENDER_LOCK_DIR:-$runtime/locks}"
+export HYPERFRAMES_HISTORY_ROOT="${HYPERFRAMES_HISTORY_ROOT:-$runtime/history}"
+
+usage() {
+  cat <<'HELP'
+Usage:
+  auto-edit transcribe en-US INPUT   Local US English transcript
+  auto-edit transcribe id-ID INPUT   Local Indonesian transcript
+  auto-edit project DIRECTORY VIDEO [RESOLUTION] Scaffold a composition (default: portrait)
+  auto-edit hyperframes COMMAND ... Run the pinned HyperFrames CLI
+  auto-edit python3|ffmpeg|ffprobe ... Run a local dependency
+HELP
+}
+
+case "${1:-help}" in
+  help|-h|--help)
+    usage
+    ;;
+  transcribe)
+    if [[ $# -ne 3 ]]; then
+      usage >&2
+      exit 2
+    fi
+    case "$2" in
+      en-US) language=en; model=small.en ;;
+      id-ID) language=id; model=small ;;
+      *) printf 'Unknown locale: %s\n' "$2" >&2; exit 2 ;;
+    esac
+    export HYPERFRAMES_WHISPER_PATH="${HYPERFRAMES_WHISPER_PATH:-$skill_dir/scripts/whisper-cpu}"
+    exec "$hyperframes" transcribe --dir "$PWD" --engine whisper --language "$language" \
+      --model "$model" --no-runtime-install -- "$3"
+    ;;
+  project)
+    if [[ $# -lt 3 || $# -gt 4 ]]; then
+      usage >&2
+      exit 2
+    fi
+    video="$3"
+    if [[ "$video" != /* ]]; then
+      video="$PWD/$video"
+    fi
+    exec /bin/bash "$skill_dir/free/new_project.sh" "$2" "$video" "${4:-portrait}"
+    ;;
+  hyperframes)
+    shift
+    exec "$hyperframes" "$@"
+    ;;
+  python3|ffmpeg|ffprobe)
+    exec "$@"
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
