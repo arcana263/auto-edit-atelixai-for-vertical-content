@@ -5,7 +5,7 @@ description: Edit talking-head footage into a vertical short video using Auto Ed
 
 # Auto Edit AtelixAI
 
-Use [the local workflow](codex-workflow.md) in Codex and Claude Code. In a Claude chat sandbox with uploaded files and file tools, use [the Claude chat workflow](free-mode.md) for setup, catalog display, and rendering. Use [the style reference](styles.md) in either environment. The original visual catalog is by [Auto Edit](https://www.instagram.com/autoedit.id).
+Use [the local workflow](codex-workflow.md) in Codex and Claude Code. In a Claude chat sandbox with uploaded files and file tools, use [the Claude chat workflow](free-mode.md) for setup, catalog display, and rendering. Use [the style reference](styles.md) in either environment.
 
 ## Show the styles
 

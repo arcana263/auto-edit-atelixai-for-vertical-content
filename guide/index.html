@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- The underlying visual catalog comes from Auto Edit (https://www.instagram.com/autoedit.id). See THIRD_PARTY_NOTICES.md in the distribution. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Style Catalog · Auto Edit</title>
-<meta name="description" content="Browse Auto Edit video styles and copy a prompt with the codes and descriptions you choose.">
+<title>Video Style Catalog · Auto Edit AtelixAI</title>
+<meta name="description" content="Browse Auto Edit AtelixAI video styles and copy a prompt with the codes and descriptions you choose.">
 <style>
 @font-face{font-family:'Plus Jakarta Sans';font-weight:500 800;font-display:swap;src:url(fonts/PlusJakartaSans-variable.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:500 700;font-display:swap;src:url(fonts/JetBrainsMono-variable.woff2) format('woff2')}
@@ -29,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* hero */
 header{padding:28px 0 28px}
-.brand{display:flex;align-items:center;gap:9px}
+.brand{font:800 22px/1.2 var(--sans);letter-spacing:-.025em}
 h1 .kw,.sec h2 i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{display:flex;align-items:center;gap:6px;margin:44px 0 0;font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
 h1{font:800 clamp(40px,8vw,92px)/1.02 var(--sans);letter-spacing:-.045em;margin:12px 0 18px}
@@ -130,11 +131,10 @@ footer{padding:48px 0 20px;color:var(--muted);font-size:14px}
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><img src="logo.svg" alt="Auto Edit" width="168" height="32"></div>
+  <div class="brand">Auto Edit AtelixAI</div>
   <p class="eyebrow">Video style catalog</p>
   <h1>Pick your styles.<br><span class="kw">Build your edit.</span></h1>
   <p class="lede">Browse <strong id="count">video styles</strong>. Choose the ones you like, then paste the prompt into Codex or Claude Code with your footage.</p>
-  <p class="setup">Original catalog by <a href="https://www.instagram.com/autoedit.id" target="_blank" rel="noopener"><strong>@autoedit.id</strong></a>. Visit <a href="https://autoedit.my.id" target="_blank" rel="noopener">autoedit.my.id</a> for the official release, updates, and support.</p>
   <div class="cta">
     <a class="btn primary" href="#how">How it works</a>
     <a class="btn" href="#cats">Browse all styles</a>
@@ -164,7 +164,7 @@ footer{padding:48px 0 20px;color:var(--muted);font-size:14px}
 <p class="wrap empty" id="empty">No styles match your search.</p>
 
 
-<footer class="wrap">Original catalog by Auto Edit. Use these styles in your own videos.</footer>
+<footer class="wrap">Auto Edit AtelixAI</footer>
 
 <div class="tray" id="tray" aria-live="polite">
   <span class="lbl">Your mix</span>

@@ -11,7 +11,7 @@ Below, `SKILL_DIR` is this skill's folder and `WORK` is a fresh folder for one e
 When the user asks to see the styles ("Open the Auto Edit style guide" or similar), show the catalog as an **artifact**:
 
 1. Read `$SKILL_DIR/guide/katalog-artifact.html` in full.
-2. Create one HTML artifact titled "Video Style Catalog · Auto Edit" whose content is that file **exactly as it is**, from the first line to the last. Do not shorten it, restyle it, reorder it, summarize the style list or drop the sketch code. It is the same catalog as `guide/index.html` (same layout, colours, 105 sketches, Add, Copy prompt), made to run inside an artifact: everything is inline, and fonts fall back to the device's system font because artifacts cannot load font files.
+2. Create one HTML artifact titled "Video Style Catalog · Auto Edit AtelixAI" whose content is that file **exactly as it is**, from the first line to the last. Do not shorten it, restyle it, reorder it, summarize the style list or drop the sketch code. It is the same catalog as `guide/index.html` (same layout, colours, 105 sketches, Add, Copy prompt), made to run inside an artifact: everything is inline, and fonts fall back to the device's system font because artifacts cannot load font files.
 3. After the artifact, one line only: "Select Add on the styles you want, choose Copy prompt, then attach your clips and paste the prompt here."
 
 Do not regenerate the artifact in the same chat if it is already there; point to it. If an artifact cannot be created, or it comes out cut off, fall back to the file instead (it also carries the original fonts):
